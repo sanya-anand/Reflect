@@ -10,6 +10,7 @@
     <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
     <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch" />
     <img src="https://img.shields.io/badge/SQLite-07405E?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
+    <img src="https://github.com/sanya-anand/reflect-emotion-journal/actions/workflows/ci.yml/badge.svg" alt="CI" />
   </p>
 </div>
 
@@ -110,17 +111,15 @@ pip install -r requirements.txt
 
 ### Configure Environment Variables
 
-Copy the sample environment file.
+Configure your environment (the app will not start without a `SECRET_KEY`):
 
 ```bash
-cp .env.example .env
+cd backend
+cp .env.example .env        # PowerShell: Copy-Item .env.example .env
+python -c "import secrets; print(secrets.token_urlsafe(32))"
 ```
 
-Update the `.env` file with your own values such as:
-
-- SECRET_KEY
-- JWT settings
-- Allowed Origins
+Paste the generated value as `SECRET_KEY` in `backend/.env`.
 
 ### Start the Backend
 
@@ -165,6 +164,16 @@ http://localhost:5173
 ```
 
 ---
+
+## Testing
+
+```bash
+cd backend
+pip install -r requirements-dev.txt
+pytest -q
+```
+
+Tests also run on every push via GitHub Actions.
 
 ## 🔌 API Documentation
 
