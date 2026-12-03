@@ -221,3 +221,35 @@ REFLECT/
 │
 └── README.md
 ```
+## Model evaluation
+
+The emotion model (`j-hartmann/emotion-english-distilroberta-base`) was evaluated zero-shot on the
+GoEmotions test split, with its 27 fine-grained labels grouped into Ekman's six emotions plus
+neutral. Comments that map to more than one class were excluded (459 of 5,427), leaving 4,968.
+
+| Metric | Model | Majority-class baseline |
+|---|---|---|
+| Accuracy | 0.457 | 0.375 |
+| Macro-F1 | 0.414 | 0.078 |
+| Latency (CPU, single request) | 26 ms median, 33 ms p95 | n/a |
+
+**Error analysis.** Two distinct causes:
+
+1. *Taxonomy mismatch.* Comments labelled with stance-like emotions (approval, optimism, caring,
+   desire) are predicted as neutral 46-64% of the time, versus 9-23% for joy, love and excitement,
+   so grouping them into "joy" depresses recall.
+2. *Genuine model weakness.* Even gratitude, admiration and amusement are predicted neutral about
+   a third of the time, and profanity or negative tone is often read as disgust (precision 0.12,
+   recall 0.88).
+
+On a post-hoc "core labels" subset that excludes the ambiguous stance labels (approval,
+disapproval, caring, optimism, desire, realization, curiosity, confusion; n = 3,733), accuracy is
+0.540 and macro-F1 is 0.464. On the excluded subset (n = 1,235) accuracy is 0.207. The subset was
+defined after inspecting errors, so the all-comments result (macro-F1 0.414) remains the headline.
+
+**Limitations.** GoEmotions is short, public Reddit text, not private first-person journal
+entries, so these numbers describe out-of-domain behaviour rather than accuracy for real users.
+Results also depend on the label grouping used.
+
+Reproduce: `pip install -r backend/evaluation/requirements.txt`, then from `backend/` run
+`python -m evaluation.evaluate_goemotions`.
