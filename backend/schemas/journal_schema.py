@@ -1,6 +1,6 @@
 """Pydantic schemas for journal CRUD endpoints."""
 
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 from datetime import datetime
 from typing import Optional
 
@@ -10,6 +10,13 @@ class JournalCreate(BaseModel):
     title: str = "Untitled"
     content: str
     tags: str = ""
+
+    @field_validator("content")
+    @classmethod
+    def content_not_blank(cls, v):
+        if not v.strip():
+            raise ValueError("content cannot be blank")
+        return v
 
 
 class JournalUpdate(BaseModel):

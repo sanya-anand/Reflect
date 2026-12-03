@@ -1,19 +1,10 @@
-"""
-Emotion analysis service using DistilRoBERTa.
-Model: j-hartmann/emotion-english-distilroberta-base
-Emotions: anger, disgust, fear, joy, neutral, sadness, surprise
-"""
+"""Emotion analysis using j-hartmann/emotion-english-distilroberta-base."""
+from collections import defaultdict
+from functools import lru_cache
 
-from transformers import pipeline
+MODEL_NAME = "j-hartmann/emotion-english-distilroberta-base"
+CHUNK_TOKENS = 400  # safely under the model's 512-token limit
 
-# Load the model once at startup
-emotion_classifier = pipeline(
-    "text-classification",
-    model="j-hartmann/emotion-english-distilroberta-base",
-    top_k=None,  # Return all 7 emotion scores
-)
-
-# Actionable recommendations for each detected emotion
 EMOTION_RECOMMENDATIONS = {
     "joy": "Keep nurturing what brings you happiness! Consider sharing your good energy with someone today.",
     "sadness": "It's okay to feel sad. Try a short walk, listen to comforting music, or reach out to a friend.",
@@ -25,34 +16,61 @@ EMOTION_RECOMMENDATIONS = {
 }
 
 
+@lru_cache(maxsize=1)
+def _load():
+    """Load tokenizer + model once, on first use (not at import time)."""
+    from transformers import AutoTokenizer, pipeline
+    tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
+    clf = pipeline(
+        "text-classification",
+        model=MODEL_NAME,
+        tokenizer=tokenizer,
+        top_k=None,
+        truncation=True,
+        max_length=512,
+    )
+    return tokenizer, clf
+
+
+def _score_text(text: str) -> list[dict]:
+    """Split long text into chunks, classify each, return length-weighted average scores."""
+    if not text or not text.strip():
+        raise ValueError("Text must not be blank")
+
+    tokenizer, clf = _load()
+    ids = tokenizer.encode(text, add_special_tokens=False)
+    if not ids:
+        raise ValueError("Text produced no tokens")
+
+    totals = defaultdict(float)
+    for i in range(0, len(ids), CHUNK_TOKENS):
+        piece = ids[i:i + CHUNK_TOKENS]
+        for r in clf(tokenizer.decode(piece))[0]:
+            totals[r["label"]] += r["score"] * len(piece)
+
+    n = len(ids)
+    return sorted(
+        ({"label": k, "score": v / n} for k, v in totals.items()),
+        key=lambda x: x["score"],
+        reverse=True,
+    )
+
+
 def detect_emotion(text: str):
-    """Original function — returns (emotion, confidence) tuple.
-    Preserved for backward compatibility."""
-    result = emotion_classifier(text)[0]
-    sorted_results = sorted(result, key=lambda x: x["score"], reverse=True)
-    emotion = sorted_results[0]["label"]
-    confidence = sorted_results[0]["score"]
-    return emotion, confidence
+    """Returns (emotion, confidence). Kept for backward compatibility."""
+    top = _score_text(text)[0]
+    return top["label"], top["score"]
 
 
 def analyze_emotion(text: str) -> dict:
-    """Enhanced analysis returning full emotion breakdown.
-
-    Returns:
-        dict with primary_emotion, confidence, secondary_emotion,
-        secondary_confidence, all_emotions, and recommendation.
-    """
-    result = emotion_classifier(text)[0]
-    sorted_results = sorted(result, key=lambda x: x["score"], reverse=True)
-
-    primary = sorted_results[0]
-    secondary = sorted_results[1]
-
+    """Full breakdown: primary/secondary emotion, all scores, recommendation."""
+    scores = _score_text(text)
+    primary, secondary = scores[0], scores[1]
     return {
         "primary_emotion": primary["label"],
         "confidence": round(primary["score"], 4),
         "secondary_emotion": secondary["label"],
         "secondary_confidence": round(secondary["score"], 4),
-        "all_emotions": {r["label"]: round(r["score"], 4) for r in sorted_results},
+        "all_emotions": {r["label"]: round(r["score"], 4) for r in scores},
         "recommendation": EMOTION_RECOMMENDATIONS.get(primary["label"], ""),
     }
