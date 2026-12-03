@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-background: 11 15 25; /* #0B0F19 */
+    --color-surface: 26 34 53;    /* #1A2235 */
+    --color-primary: 99 102 241;  /* #6366F1 */
+  }
+
+  body {
+    @apply bg-background text-text antialiased selection:bg-primary/30;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  /* Glassmorphism utilities */
+  .glass-panel {
+    @apply bg-surface/70 backdrop-blur-md border border-white/10 shadow-xl;
+  }
+  
+  .glass-card {
+    @apply bg-surface/50 backdrop-blur-sm border border-white/5 hover:border-white/10 transition-colors duration-300;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2 bg-primary hover:bg-primaryHover text-white font-medium rounded-lg shadow-lg shadow-primary/25 transition-all duration-300 active:scale-95 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  
+  .btn-secondary {
+    @apply px-4 py-2 bg-surface hover:bg-surfaceHover text-text border border-border font-medium rounded-lg transition-all duration-300 active:scale-95 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-2 bg-surface/50 border border-border rounded-lg text-text focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-300 placeholder:text-textMuted;
+  }
+  
+  .label-text {
+    @apply block text-sm font-medium text-textMuted mb-1.5;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-surfaceHover rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-border;
+}

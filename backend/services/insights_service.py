@@ -4,6 +4,7 @@ from typing import List, Dict, Any
 from datetime import datetime, timedelta
 from collections import defaultdict
 from models.journal import JournalEntry
+from utils.timeutils import to_local
 
 
 def generate_insights(entries: List[JournalEntry]) -> List[Dict[str, str]]:
@@ -105,7 +106,7 @@ def _analyze_weekday_vs_weekend(entries: List[JournalEntry]) -> List[Dict[str, s
         if not entry.emotion:
             continue
         # 5 and 6 are Saturday and Sunday
-        if entry.created_at.weekday() >= 5:
+        if to_local(entry.created_at).weekday() >= 5:
             weekend_emotions[entry.emotion] += 1
         else:
             weekday_emotions[entry.emotion] += 1
@@ -134,10 +135,11 @@ def _analyze_writing_time(entries: List[JournalEntry]) -> List[Dict[str, str]]:
     if len(entries) < 5:
         return insights
         
-    morning = sum(1 for e in entries if 5 <= e.created_at.hour < 12)
-    afternoon = sum(1 for e in entries if 12 <= e.created_at.hour < 17)
-    evening = sum(1 for e in entries if 17 <= e.created_at.hour < 22)
-    night = sum(1 for e in entries if e.created_at.hour >= 22 or e.created_at.hour < 5)
+    hours = [to_local(e.created_at).hour for e in entries]
+    morning = sum(1 for h in hours if 5 <= h < 12)
+    afternoon = sum(1 for h in hours if 12 <= h < 17)
+    evening = sum(1 for h in hours if 17 <= h < 22)
+    night = sum(1 for h in hours if h >= 22 or h < 5)
     
     times = {"morning": morning, "afternoon": afternoon, "evening": evening, "late night": night}
     favorite_time = max(times, key=times.get)
