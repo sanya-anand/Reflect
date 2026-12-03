@@ -1,0 +1,148 @@
+{
+  "n_total": 5427,
+  "n_evaluated": 4968,
+  "n_dropped_multiclass": 459,
+  "model": "j-hartmann/emotion-english-distilroberta-base (zero-shot)",
+  "accuracy": 0.45692431561996777,
+  "macro_f1": 0.41371892865471216,
+  "weighted_f1": 0.474749861709691,
+  "baseline_majority_class": "joy",
+  "baseline_accuracy": 0.375,
+  "baseline_macro_f1": 0.07792207792207792,
+  "latency_median_ms": 25.8,
+  "latency_p95_ms": 32.8,
+  "batch_throughput_per_sec": 53.5,
+  "per_class": {
+    "anger": {
+      "precision": 0.39473684210526316,
+      "recall": 0.3146853146853147,
+      "f1-score": 0.35019455252918286,
+      "support": 572.0
+    },
+    "disgust": {
+      "precision": 0.11611785095320624,
+      "recall": 0.881578947368421,
+      "f1-score": 0.20520673813169985,
+      "support": 76.0
+    },
+    "fear": {
+      "precision": 0.35260115606936415,
+      "recall": 0.7625,
+      "f1-score": 0.48221343873517786,
+      "support": 80.0
+    },
+    "joy": {
+      "precision": 0.8873417721518987,
+      "recall": 0.3762748255501879,
+      "f1-score": 0.5284583490388239,
+      "support": 1863.0
+    },
+    "neutral": {
+      "precision": 0.45017015070491007,
+      "recall": 0.5765877957658779,
+      "f1-score": 0.5055965055965056,
+      "support": 1606.0
+    },
+    "sadness": {
+      "precision": 0.44193548387096776,
+      "recall": 0.4840989399293286,
+      "f1-score": 0.4620573355817875,
+      "support": 283.0
+    },
+    "surprise": {
+      "precision": 0.32727272727272727,
+      "recall": 0.4057377049180328,
+      "f1-score": 0.36230558096980786,
+      "support": 488.0
+    },
+    "accuracy": 0.45692431561996777,
+    "macro avg": {
+      "precision": 0.4243108547326196,
+      "recall": 0.5430662183167375,
+      "f1-score": 0.41371892865471216,
+      "support": 4968.0
+    },
+    "weighted avg": {
+      "precision": 0.5885044966259764,
+      "recall": 0.45692431561996777,
+      "f1-score": 0.474749861709691,
+      "support": 4968.0
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "anger",
+      "disgust",
+      "fear",
+      "joy",
+      "neutral",
+      "sadness",
+      "surprise"
+    ],
+    "matrix": [
+      [
+        180,
+        151,
+        11,
+        6,
+        153,
+        31,
+        40
+      ],
+      [
+        5,
+        67,
+        1,
+        1,
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        9,
+        61,
+        2,
+        3,
+        1,
+        2
+      ],
+      [
+        77,
+        90,
+        34,
+        701,
+        724,
+        63,
+        174
+      ],
+      [
+        157,
+        178,
+        43,
+        67,
+        926,
+        64,
+        171
+      ],
+      [
+        14,
+        51,
+        12,
+        3,
+        46,
+        137,
+        20
+      ],
+      [
+        21,
+        31,
+        11,
+        10,
+        203,
+        14,
+        198
+      ]
+    ]
+  }
+}
