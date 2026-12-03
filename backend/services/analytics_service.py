@@ -4,6 +4,7 @@ from typing import List, Dict, Any
 from datetime import datetime, timedelta
 from collections import defaultdict
 from models.journal import JournalEntry
+from utils.timeutils import to_local, local_now
 
 
 def get_basic_stats(entries: List[JournalEntry]) -> Dict[str, Any]:
@@ -47,13 +48,13 @@ def calculate_streaks(entries: List[JournalEntry]) -> Dict[str, int]:
         return {"current_streak": 0, "longest_streak": 0}
 
     # Extract unique dates of entries
-    dates = sorted(list(set([e.created_at.date() for e in entries])), reverse=True)
+    dates = sorted(list(set([to_local(e.created_at).date() for e in entries])), reverse=True)
     
     current_streak = 0
     longest_streak = 0
     current_temp = 0
     
-    today = datetime.utcnow().date()
+    today = local_now().date()
     yesterday = today - timedelta(days=1)
     
     # Check if streak is active (entry today or yesterday)
@@ -89,14 +90,14 @@ def get_emotion_trends(entries: List[JournalEntry], days: int = 7) -> Dict[str, 
     if not entries:
         return {}
         
-    cutoff_date = datetime.utcnow().date() - timedelta(days=days)
-    recent_entries = [e for e in entries if e.created_at.date() >= cutoff_date]
+    cutoff_date = local_now().date() - timedelta(days=days)
+    recent_entries = [e for e in entries if to_local(e.created_at).date() >= cutoff_date]
     
     # Group by date
     trends = defaultdict(lambda: defaultdict(int))
     
     for entry in recent_entries:
-        date_str = entry.created_at.date().isoformat()
+        date_str = to_local(entry.created_at).date().isoformat()
         if entry.emotion:
             trends[date_str][entry.emotion] += 1
             
@@ -110,7 +111,7 @@ def get_calendar_heatmap(entries: List[JournalEntry]) -> List[Dict[str, Any]]:
     daily_stats = defaultdict(lambda: {"count": 0, "emotions": defaultdict(int)})
     
     for entry in entries:
-        date_str = entry.created_at.date().isoformat()
+        date_str = to_local(entry.created_at).date().isoformat()
         daily_stats[date_str]["count"] += 1
         if entry.emotion:
             daily_stats[date_str]["emotions"][entry.emotion] += 1
