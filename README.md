@@ -10,7 +10,7 @@
     <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
     <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch" />
     <img src="https://img.shields.io/badge/SQLite-07405E?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
-    <img src="https://github.com/sanya-anand/reflect-emotion-journal/actions/workflows/ci.yml/badge.svg" alt="CI" />
+    <img src="https://github.com/sanya-anand/Reflect/actions/workflows/ci.yml/badge.svg" alt="CI" />
   </p>
 </div>
 
