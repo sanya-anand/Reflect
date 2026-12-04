@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { getEmotionData } from '../utils/emotions';
+import { getEmotionData, ACCENT } from '../utils/emotions';
 import { format } from 'date-fns';
 import { ChevronRight, Calendar } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -37,10 +37,13 @@ const RecentEntries = ({ entries }) => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: index * 0.1 }}
             >
-              <Link to={`/journals/${entry.id}`} className="block p-6 hover:bg-surface/50 transition-colors">
+              <Link
+                  to={`/journals/${entry.id}`}
+                  className={`block p-6 border-l-2 ${ACCENT[entry.emotion?.toLowerCase()] || 'border-l-neutral'} hover:bg-surface/50 transition-colors`}
+                >
                 <div className="flex items-start justify-between">
                   <div>
-                    <h4 className="text-text font-medium text-lg mb-1 truncate max-w-[200px] sm:max-w-md">
+                    <h4 className="font-serif text-text font-semibold text-lg mb-1 truncate max-w-[200px] sm:max-w-md">
                       {entry.title}
                     </h4>
                     <p className="text-textMuted text-sm line-clamp-2">

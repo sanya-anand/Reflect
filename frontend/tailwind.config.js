@@ -7,14 +7,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#0B0F19',
-        surface: '#1A2235',
-        surfaceHover: '#252F48',
+        background: '#0F1115',
+        surface: '#171A21',
+        surfaceHover: '#1F232C',
+        text: '#F2EFE9',
+        textMuted: '#9CA3AF',
+        border: '#2A2F3A',
         primary: '#6366F1',
         primaryHover: '#4F46E5',
-        text: '#F8FAFC',
-        textMuted: '#94A3B8',
-        border: '#334155',
         
         // Emotion colors
         joy: '#10B981',      // Emerald
@@ -27,6 +27,7 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
+        serif: ['Fraunces', 'Georgia', 'serif'],
       },
     },
   },

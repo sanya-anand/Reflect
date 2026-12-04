@@ -43,7 +43,7 @@ const AIInsights = () => {
       
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
         <h3 className="text-2xl font-bold text-text flex items-center">
-          <Sparkles className="text-primary mr-2" /> AI Psychological Insight
+          <Sparkles className="text-primary mr-2" /> Pattern Insights
         </h3>
         <button 
           onClick={handleGenerateInsight}
@@ -67,7 +67,7 @@ const AIInsights = () => {
             ))}
           </div>
           <div className="text-xs text-textMuted font-medium pt-4 border-t border-border inline-block">
-            Powered by Reflect AI
+            Based on your recent entries
           </div>
         </div>
       )}

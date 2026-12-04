@@ -34,7 +34,7 @@ const AppLayout = () => {
         <div className="p-6 border-b border-border">
           <div className="flex items-center space-x-3 text-primary">
             <BookHeart size={28} />
-            <span className="text-2xl font-bold tracking-tight text-text">REFLECT</span>
+            <span className="font-serif text-2xl font-semibold tracking-wide text-text">REFLECT</span>
           </div>
         </div>
         
@@ -72,7 +72,7 @@ const AppLayout = () => {
         <header className="md:hidden bg-surface/80 backdrop-blur-md border-b border-border p-4 sticky top-0 z-50 flex items-center justify-between">
           <div className="flex items-center space-x-2 text-primary">
             <BookHeart size={24} />
-            <span className="text-xl font-bold text-text">REFLECT</span>
+            <span className="font-serif text-xl font-semibold tracking-wide text-text">REFLECT</span>
           </div>
           {/* We would add a mobile hamburger menu here later */}
         </header>

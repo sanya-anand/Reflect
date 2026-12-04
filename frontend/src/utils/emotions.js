@@ -62,3 +62,13 @@ export const getEmotionData = (emotionKey) => {
   if (!emotionKey) return null;
   return EMOTIONS[emotionKey.toLowerCase()] || EMOTIONS.neutral;
 };
+
+export const ACCENT = {
+  joy: 'border-l-joy',
+  sadness: 'border-l-sadness',
+  anger: 'border-l-anger',
+  fear: 'border-l-fear',
+  disgust: 'border-l-disgust',
+  surprise: 'border-l-surprise',
+  neutral: 'border-l-neutral',
+};

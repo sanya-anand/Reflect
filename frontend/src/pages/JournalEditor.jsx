@@ -41,7 +41,7 @@ const JournalEditor = () => {
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-fade-in">
       <header className="mb-8">
-        <h1 className="text-3xl font-bold text-text mb-2 flex items-center">
+        <h1 className="font-serif text-3xl font-semibold text-text mb-2 flex items-center">
           <PenTool className="mr-3 text-primary" /> Write a Reflection
         </h1>
         <p className="text-textMuted text-lg">
@@ -62,7 +62,7 @@ const JournalEditor = () => {
               <div>
                 <input 
                   {...register('title', { required: 'A title is required' })}
-                  className="w-full bg-transparent border-none text-2xl font-bold text-text placeholder:text-textMuted/50 focus:outline-none focus:ring-0 px-0"
+                  className="w-full bg-transparent border-none font-serif text-2xl font-semi-bold text-text placeholder:text-textMuted/50 focus:outline-none focus:ring-0 px-0"
                   placeholder="Give your entry a title..."
                 />
                 {errors.title && <p className="text-anger text-sm mt-1">{errors.title.message}</p>}
@@ -76,7 +76,7 @@ const JournalEditor = () => {
                     required: 'Content is required to analyze emotion',
                     minLength: { value: 10, message: 'Please write a bit more so the AI can understand.' }
                   })}
-                  className="w-full bg-transparent border-none text-lg text-text/90 placeholder:text-textMuted/50 focus:outline-none focus:ring-0 min-h-[300px] resize-y px-0 leading-relaxed"
+                  className="w-full bg-transparent border-none font-serif text-lg leading-relaxed text-text/90 placeholder:text-textMuted/50 focus:outline-none focus:ring-0 min-h-[300px] resize-none px-0 leading-relaxed"
                   placeholder="How are you feeling right now? What happened today?..."
                 />
                 {errors.content && <p className="text-anger text-sm mt-1">{errors.content.message}</p>}

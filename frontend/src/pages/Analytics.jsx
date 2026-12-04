@@ -24,7 +24,7 @@ const Analytics = () => {
   return (
     <div className="space-y-8 animate-fade-in max-w-6xl mx-auto">
       <header className="mb-8">
-        <h1 className="text-3xl font-bold text-text mb-2 flex items-center">
+        <h1 className="font-serif text-3xl font-semibold text-text mb-2 flex items-center">
           <PieChart className="mr-3 text-primary" size={32} /> Analytics & Insights
         </h1>
         <p className="text-textMuted text-lg">

@@ -29,7 +29,7 @@ const Dashboard = () => {
   return (
     <div className="space-y-8 animate-fade-in">
       <header className="mb-8">
-        <h1 className="text-3xl font-bold text-text mb-2">
+        <h1 className="font-serif text-3xl font-semibold text-text mb-2">
           Welcome back, {user?.username}
         </h1>
         <p className="text-textMuted text-lg">

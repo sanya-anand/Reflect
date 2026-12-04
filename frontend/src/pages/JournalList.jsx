@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import api from '../api/axios';
 import { Link } from 'react-router-dom';
-import { getEmotionData } from '../utils/emotions';
+import { getEmotionData, ACCENT } from '../utils/emotions'
 import { format } from 'date-fns';
 import { BookHeart, Plus, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -19,7 +19,7 @@ const JournalList = () => {
     <div className="space-y-8 animate-fade-in">
       <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-text mb-2 flex items-center">
+          <h1 className="font-serif text-3xl font-semibold text-text mb-2 flex items-center">
             <BookHeart className="mr-3 text-primary" /> My Journals
           </h1>
           <p className="text-textMuted text-lg">
@@ -60,29 +60,20 @@ const JournalList = () => {
                 transition={{ delay: index * 0.05 }}
               >
                 <Link to={`/journals/${entry.id}`} className="block h-full">
-                  <div className="glass-card h-full p-6 rounded-2xl flex flex-col hover:-translate-y-1 transition-transform duration-300">
-                    <div className="flex justify-between items-start mb-4">
-                      <span className="text-xs font-medium text-textMuted bg-surface px-3 py-1 rounded-full border border-border">
-                        {format(new Date(entry.created_at), 'MMM d, yyyy h:mm a')}
-                      </span>
-                      <div className={`w-10 h-10 rounded-full flex items-center justify-center text-xl shadow-lg border ${emotion.bg} ${emotion.color} ${emotion.border}`}>
-                        {emotion.emoji}
-                      </div>
-                    </div>
-                    
-                    <h3 className="text-xl font-bold text-text mb-2 line-clamp-1">{entry.title}</h3>
-                    <p className="text-textMuted text-sm line-clamp-3 mb-6 flex-1">
-                      {entry.content}
-                    </p>
-                    
-                    <div className="mt-auto pt-4 border-t border-border flex items-center justify-between">
-                      <span className={`text-sm font-semibold ${emotion.color}`}>
+                  <div className={`glass-card h-full p-6 rounded-2xl border-l-4 ${ACCENT[entry.emotion?.toLowerCase()] || 'border-l-neutral'} flex flex-col hover:-translate-y-0.5 transition-transform duration-300`}>
+                    <div className="flex items-center justify-between mb-4">
+                      <span className={`text-xs font-medium uppercase tracking-wide ${emotion.color}`}>
                         {emotion.label}
                       </span>
                       <span className="text-xs text-textMuted">
-                        Conf: {(entry.confidence * 100).toFixed(0)}%
+                        {format(new Date(entry.created_at), 'MMM d, yyyy')}
                       </span>
                     </div>
+                    <h3 className="font-serif text-xl font-semibold text-text mb-2 line-clamp-1">{entry.title}</h3>
+                    <p className="text-textMuted text-sm leading-relaxed line-clamp-3 flex-1">{entry.content}</p>
+                    <p className="mt-4 pt-4 border-t border-white/5 text-xs text-textMuted">
+                      {(entry.confidence * 100).toFixed(0)}% confidence
+                    </p>
                   </div>
                 </Link>
               </motion.div>

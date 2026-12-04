@@ -7,7 +7,10 @@ import { motion } from 'framer-motion';
 
 const EmotionTrendChart = ({ trends }) => {
   if (!trends || trends.length === 0) {
-    return <div className="text-center text-textMuted p-8">No trend data available.</div>;
+    return <div className="glass-card rounded-2xl p-10 text-center">
+  <p className="font-serif text-lg text-text mb-1">Your emotional trend will appear here</p>
+  <p className="text-sm text-textMuted">Write a few entries over several days to see how your mood changes.</p>
+</div>;
   }
 
   // Format data for Recharts
