@@ -253,3 +253,22 @@ Results also depend on the label grouping used.
 
 Reproduce: `pip install -r backend/evaluation/requirements.txt`, then from `backend/` run
 `python -m evaluation.evaluate_goemotions`.
+
+### Calibration experiment
+
+Because the error analysis showed a skewed decision profile (disgust over-predicted, joy
+under-predicted), I fitted one additive offset per class to the model's log-scores by coordinate
+ascent on the GoEmotions **validation** split, then evaluated once on the held-out **test** split.
+
+| Test split | Accuracy | Macro-F1 |
+|---|---|---|
+| Zero-shot | 0.457 | 0.414 |
+| With offsets | 0.556 | 0.514 |
+
+Per-class F1 rose for six of seven classes (disgust 0.21 to 0.48, joy 0.53 to 0.70, fear 0.48 to
+0.60); neutral fell slightly (0.51 to 0.49). Disgust and fear have only 76 and 80 test examples,
+so their scores are noisy.
+
+These offsets mostly encode GoEmotions' class balance and my label grouping, and they were fitted
+on Reddit comments, so they are **not applied in the app**: on private journal entries they could
+push neutral or sad entries toward "joy". Reproduce with `python -m evaluation.calibrate`.
